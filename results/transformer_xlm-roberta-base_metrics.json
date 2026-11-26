@@ -1,0 +1,7 @@
+{
+  "accuracy": 0.6730769230769231,
+  "macro_f1": 0.642952555286202,
+  "model": "xlm-roberta-base",
+  "training_seconds": 203.21888469999976,
+  "quick_debug_run": false
+}

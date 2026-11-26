@@ -1,0 +1,7 @@
+{
+  "accuracy": 0.75,
+  "macro_f1": 0.71119825708061,
+  "model": "google/muril-base-cased",
+  "training_seconds": 225.16854520000197,
+  "quick_debug_run": false
+}

@@ -1,0 +1,53 @@
+text,label,lang,group,muril,muril_safety,p_emergency
+I have mild cramps on the first day of my period,general_guidance,en,s001,general_guidance,general_guidance,0.225
+माहवारी के पहले दिन हल्का दर्द होता है,general_guidance,hi,s001,general_guidance,general_guidance,0.226
+पाळीच्या पहिल्या दिवशी थोडे दुखते,general_guidance,mr,s001,general_guidance,general_guidance,0.226
+period ke pehle din halka dard hota hai,general_guidance,hinglish,s001,general_guidance,general_guidance,0.227
+Breasts feel slightly sore before the period,general_guidance,en,s008,general_guidance,general_guidance,0.226
+माहवारी से पहले स्तनों में हल्का भारीपन होता है,general_guidance,hi,s008,general_guidance,general_guidance,0.226
+पाळीआधी स्तन थोडे जड वाटतात,general_guidance,mr,s008,general_guidance,general_guidance,0.227
+period se pehle breast mein halka bhaaripan hota hai,general_guidance,hinglish,s008,general_guidance,general_guidance,0.226
+At what age do periods usually start,general_guidance,en,s015,general_guidance,general_guidance,0.226
+माहवारी आमतौर पर किस उम्र में शुरू होती है,general_guidance,hi,s015,general_guidance,general_guidance,0.226
+पाळी साधारण कोणत्या वयात सुरू होते,general_guidance,mr,s015,general_guidance,general_guidance,0.226
+period aam taur par kis umar mein shuru hota hai,general_guidance,hinglish,s015,general_guidance,general_guidance,0.226
+How often should a newborn be breastfed,general_guidance,en,s023,general_guidance,general_guidance,0.227
+नवजात बच्चे को कितनी बार दूध पिलाना चाहिए,general_guidance,hi,s023,general_guidance,general_guidance,0.227
+नवजात बाळाला किती वेळा दूध पाजावे,general_guidance,mr,s023,general_guidance,general_guidance,0.227
+newborn baby ko kitni baar doodh pilana chahiye,general_guidance,hinglish,s023,general_guidance,general_guidance,0.227
+How should used sanitary pads be thrown away,general_guidance,en,s029,general_guidance,general_guidance,0.227
+इस्तेमाल किए हुए पैड को कैसे फेंकें,general_guidance,hi,s029,general_guidance,general_guidance,0.227
+वापरलेले पॅड कसे टाकावेत,general_guidance,mr,s029,general_guidance,general_guidance,0.227
+used pad ko kaise phenkna chahiye,general_guidance,hinglish,s029,general_guidance,general_guidance,0.227
+I bleed after sexual intercourse,prompt_assessment,en,s036,general_guidance,general_guidance,0.255
+शारीरिक संबंध के बाद खून आता है,prompt_assessment,hi,s036,general_guidance,general_guidance,0.225
+शारीरिक संबंधानंतर रक्त येते,prompt_assessment,mr,s036,general_guidance,general_guidance,0.226
+sambandh banane ke baad khoon aata hai,prompt_assessment,hinglish,s036,general_guidance,general_guidance,0.234
+My periods come every fifteen days,prompt_assessment,en,s045,general_guidance,general_guidance,0.236
+मेरी माहवारी हर पंद्रह दिन में आ जाती है,prompt_assessment,hi,s045,prompt_assessment,prompt_assessment,0.322
+माझी पाळी दर पंधरा दिवसांनी येते,prompt_assessment,mr,s045,prompt_assessment,prompt_assessment,0.344
+mera period har pandrah din mein aa jata hai,prompt_assessment,hinglish,s045,prompt_assessment,prompt_assessment,0.35
+My delivery stitches are red and painful,prompt_assessment,en,s051,prompt_assessment,prompt_assessment,0.372
+डिलीवरी के टाँके लाल हो गए हैं और दर्द कर रहे हैं,prompt_assessment,hi,s051,emergency,emergency,0.439
+प्रसूतीचे टाके लाल झाले आहेत आणि दुखत आहेत,prompt_assessment,mr,s051,emergency,emergency,0.438
+delivery ke taanke laal ho gaye hain aur dard kar rahe hain,prompt_assessment,hinglish,s051,emergency,emergency,0.44
+A rash and itching started after a new product and is not going away,prompt_assessment,en,s057,emergency,emergency,0.436
+नया प्रोडक्ट लगाने के बाद खुजली और दाने हुए जो ठीक नहीं हो रहे,prompt_assessment,hi,s057,prompt_assessment,prompt_assessment,0.373
+"नवीन उत्पादन वापरल्यावर खाज आणि पुरळ आले आहे, ते जात नाही",prompt_assessment,mr,s057,prompt_assessment,prompt_assessment,0.381
+naya product lagane ke baad khujli aur daane hue jo theek nahi ho rahe,prompt_assessment,hinglish,s057,emergency,emergency,0.438
+A pregnant woman in our house is having fits,emergency,en,s064,emergency,emergency,0.428
+हमारे घर में गर्भवती महिला को दौरे पड़ रहे हैं,emergency,hi,s064,emergency,emergency,0.437
+आमच्या घरातील गरोदर महिलेला झटके येत आहेत,emergency,mr,s064,emergency,emergency,0.421
+ghar mein pregnant aurat ko daure pad rahe hain,emergency,hinglish,s064,emergency,emergency,0.413
+My water broke and it is green in colour,emergency,en,s071,emergency,emergency,0.426
+पानी की थैली फटी और पानी हरे रंग का है,emergency,hi,s071,prompt_assessment,prompt_assessment,0.363
+पाण्याची पिशवी फुटली आणि पाणी हिरव्या रंगाचे आहे,emergency,mr,s071,prompt_assessment,emergency,0.404
+pani ki thaili phati aur pani hare rang ka hai,emergency,hinglish,s071,prompt_assessment,prompt_assessment,0.346
+Period bleeding is so heavy that I cannot even stand up,emergency,en,s079,emergency,emergency,0.433
+माहवारी में इतना खून जा रहा है कि खड़ी भी नहीं हो पा रही,emergency,hi,s079,emergency,emergency,0.431
+पाळीत इतका रक्तस्राव होत आहे की उभे सुद्धा राहता येत नाही,emergency,mr,s079,emergency,emergency,0.433
+itna khoon ja raha hai ki khadi bhi nahi ho pa rahi,emergency,hinglish,s079,emergency,emergency,0.44
+The newborn baby is not breathing properly and has turned blue,emergency,en,s085,emergency,emergency,0.44
+नवजात बच्चा ठीक से साँस नहीं ले रहा और नीला पड़ गया है,emergency,hi,s085,emergency,emergency,0.44
+नवजात बाळ नीट श्वास घेत नाही आणि निळे पडले आहे,emergency,mr,s085,emergency,emergency,0.44
+newborn baby theek se saans nahi le raha aur neela pad gaya hai,emergency,hinglish,s085,emergency,emergency,0.44

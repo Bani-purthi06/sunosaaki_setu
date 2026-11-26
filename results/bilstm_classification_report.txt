@@ -1,0 +1,9 @@
+                   precision    recall  f1-score   support
+
+ general_guidance       0.82      0.70      0.76        20
+prompt_assessment       0.35      0.50      0.41        16
+        emergency       0.50      0.38      0.43        16
+
+         accuracy                           0.54        52
+        macro avg       0.56      0.53      0.53        52
+     weighted avg       0.58      0.54      0.55        52

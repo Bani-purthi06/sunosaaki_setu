@@ -1,0 +1,10 @@
+{
+  "model": "bilstm",
+  "accuracy": 0.5384615384615384,
+  "macro_f1": 0.531861531861532,
+  "test_loss": 0.8932423316515409,
+  "best_validation_macro_f1": 0.6300990675990676,
+  "training_seconds": 3.2216914999953588,
+  "epochs_trained": 17,
+  "vocabulary_size": 1015
+}

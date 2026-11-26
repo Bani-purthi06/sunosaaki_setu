@@ -1,0 +1,62 @@
+paths:
+  raw_data: data/raw/hinglish_sentiment.csv
+  processed_dir: data/processed
+  sample_data: data/sample/hinglish_smoke_sample.csv
+  models_dir: models
+  results_dir: results
+seed: 42
+columns:
+  text: text
+  label: label
+label_mapping:
+  general_guidance: general_guidance
+  prompt_assessment: prompt_assessment
+  emergency: emergency
+label_order:
+- general_guidance
+- prompt_assessment
+- emergency
+split:
+  train: 0.7
+  validation: 0.15
+  test: 0.15
+preprocessing:
+  lowercase: false
+  remove_urls: true
+  remove_mentions: true
+  remove_html: true
+  normalize_repeated_characters: true
+  max_repeated_characters: 2
+  emoji_to_text: true
+baseline:
+  word_ngram_range:
+  - 1
+  - 2
+  char_ngram_range:
+  - 3
+  - 5
+  max_features: 50000
+bilstm:
+  embedding_dim: 64
+  hidden_dim: 64
+  num_layers: 1
+  dropout: 0.3
+  batch_size: 32
+  learning_rate: 0.001
+  epochs: 30
+  patience: 5
+  min_frequency: 1
+  max_vocab_size: 15000
+  max_length: 64
+transformer:
+  model_names:
+  - google/muril-base-cased
+  - bert-base-multilingual-cased
+  - xlm-roberta-base
+  max_length: 128
+  learning_rate: 2.0e-05
+  batch_size: 16
+  epochs: 30
+  patience: 5
+  weight_decay: 0.01
+  quick_subset_size: 300

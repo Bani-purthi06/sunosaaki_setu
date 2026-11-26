@@ -1,0 +1,7 @@
+{
+  "accuracy": 0.6346153846153846,
+  "macro_f1": 0.6013836792531465,
+  "model": "bert-base-multilingual-cased",
+  "training_seconds": 157.8900358000028,
+  "quick_debug_run": false
+}

@@ -1,0 +1,13 @@
+data/processed/*.csv
+models/*
+!models/.gitkeep
+results/*
+!results/.gitkeep
+voice/cache/
+.env
+*credentials*.json
+*service-account*.json
+__pycache__/
+.pytest_cache/
+.venv/
+*.py[cod]

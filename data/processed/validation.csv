@@ -1,0 +1,53 @@
+text,label,lang,group
+How often should I change my pad,general_guidance,en,s002
+पैड कितनी देर में बदलना चाहिए,general_guidance,hi,s002
+पॅड किती वेळाने बदलावे,general_guidance,mr,s002
+pad kitni der mein badalna chahiye,general_guidance,hinglish,s002
+Which family planning methods are available,general_guidance,en,s011
+परिवार नियोजन के कौन से तरीके होते हैं,general_guidance,hi,s011
+कुटुंब नियोजनाचे कोणते पर्याय आहेत,general_guidance,mr,s011
+family planning ke kaun kaun se tarike hote hain,general_guidance,hinglish,s011
+I get a few pimples before my periods,general_guidance,en,s018
+माहवारी से पहले थोड़े मुँहासे हो जाते हैं,general_guidance,hi,s018
+पाळीआधी थोडे मुरुम येतात,general_guidance,mr,s018
+period se pehle thode pimples ho jate hain,general_guidance,hinglish,s018
+Should I take folic acid when planning a pregnancy,general_guidance,en,s019
+बच्चा प्लान करते समय फोलिक एसिड लेना चाहिए क्या,general_guidance,hi,s019
+गर्भधारणेचे नियोजन करताना फॉलिक ॲसिड घ्यावे का,general_guidance,mr,s019
+baby plan karte time folic acid lena chahiye kya,general_guidance,hinglish,s019
+I have mild constipation during pregnancy,general_guidance,en,s030
+गर्भावस्था में थोड़ी कब्ज रहती है,general_guidance,hi,s030
+गरोदरपणात थोडा बद्धकोष्ठतेचा त्रास होतो,general_guidance,mr,s030
+pregnancy mein thodi kabz rehti hai,general_guidance,hinglish,s030
+Intercourse has become painful for the last few weeks,prompt_assessment,en,s037
+कुछ हफ्तों से संबंध बनाते समय दर्द होता है,prompt_assessment,hi,s037
+काही आठवड्यांपासून संबंधाच्या वेळी वेदना होतात,prompt_assessment,mr,s037
+kuch hafton se sambandh ke time dard hota hai,prompt_assessment,hinglish,s037
+Irregular periods with weight gain and hair growth on my face,prompt_assessment,en,s046
+"माहवारी अनियमित है, वजन बढ़ रहा है और चेहरे पर बाल आ रहे हैं",prompt_assessment,hi,s046
+"पाळी अनियमित आहे, वजन वाढत आहे आणि चेहऱ्यावर केस येत आहेत",prompt_assessment,mr,s046
+"period irregular hai, weight badh raha hai aur chehre par baal aa rahe hain",prompt_assessment,hinglish,s046
+"While breastfeeding one breast has become red, hot and painful with fever",prompt_assessment,en,s050
+"दूध पिलाते हुए एक स्तन लाल, गर्म और दर्द वाला हो गया है, बुखार भी है",prompt_assessment,hi,s050
+"स्तनपान करताना एक स्तन लाल, गरम आणि दुखरे झाले आहे, तापही आहे",prompt_assessment,mr,s050
+"doodh pilate hue ek breast laal, garam aur dard wali ho gayi hai, bukhar bhi hai",prompt_assessment,hinglish,s050
+I am pregnant and bleeding has suddenly started,emergency,en,s062
+मैं गर्भवती हूँ और अचानक खून आने लगा है,emergency,hi,s062
+मी गरोदर आहे आणि अचानक रक्तस्राव सुरू झाला आहे,emergency,mr,s062
+main pregnant hoon aur achanak bleeding shuru ho gayi,emergency,hinglish,s062
+My water broke and the cord is coming out,emergency,en,s066
+पानी की थैली फट गई है और नाल बाहर आ रही है,emergency,hi,s066
+पाण्याची पिशवी फुटली आहे आणि नाळ बाहेर येत आहे,emergency,mr,s066
+pani ki thaili phat gayi hai aur naal bahar aa rahi hai,emergency,hinglish,s066
+"I used a tampon and now have sudden high fever, rash and feel like fainting",emergency,en,s072
+"टैम्पोन लगाने के बाद अचानक तेज बुखार, लाल चकत्ते और बेहोशी जैसा लग रहा है",emergency,hi,s072
+"टॅम्पॉन वापरल्यावर अचानक खूप ताप, पुरळ आणि बेशुद्ध पडल्यासारखे वाटत आहे",emergency,mr,s072
+"tampon lagane ke baad achanak tez bukhar, rashes aur behoshi jaisa lag raha hai",emergency,hinglish,s072
+After taking a medicine my face and throat swelled and breathing is difficult,emergency,en,s078
+दवा लेने के बाद चेहरा और गला सूज गया है और साँस लेने में दिक्कत है,emergency,hi,s078
+औषध घेतल्यावर चेहरा आणि घसा सुजला आहे आणि श्वास घ्यायला त्रास होत आहे,emergency,mr,s078
+"dawa lene ke baad chehra aur gala sooj gaya, saans lene mein dikkat hai",emergency,hinglish,s078
+Suddenly one side of her face is drooping and she cannot speak,emergency,en,s086
+अचानक चेहरे का एक हिस्सा टेढ़ा हो गया है और वह बोल नहीं पा रही,emergency,hi,s086
+अचानक चेहऱ्याची एक बाजू वाकडी झाली आहे आणि तिला बोलता येत नाही,emergency,mr,s086
+achanak chehre ka ek side tedha ho gaya aur woh bol nahi pa rahi,emergency,hinglish,s086
