@@ -40,3 +40,8 @@ def clean_text(text: object, settings: Mapping[str, Any]) -> str:
             raise ValueError("max_repeated_characters must be at least 1")
         value = re.sub(r"(.)\1{" + str(maximum) + r",}", r"\1" * maximum, value)
     return WHITESPACE_PATTERN.sub(" ", value).strip()
+
+
+def preprocess_text(text: object) -> str:
+    """Convenience wrapper for clean_text with default settings."""
+    return clean_text(text, {})
