@@ -20,17 +20,23 @@ from src.preprocessing import preprocess_text
 from src.scratch_dnn import ScratchDNN
 from src.scratch_optimizers import build_optimizer
 
-LABELS = ["general_guidance", "prompt_assessment", "emergency"]
-LABEL_TO_ID = {lbl: idx for idx, lbl in enumerate(LABELS)}
+LABELS: list[str] = []
+LABEL_TO_ID: dict[str, int] = {}
 OUT_DIR = Path("results/ucs551")
+DATA_DIR = Path("data/ucs551_processed")
 
 
 def load_splits() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    train_df = pd.read_csv("data/processed/train.csv")
-    val_df = pd.read_csv("data/processed/validation.csv")
-    test_df = pd.read_csv("data/processed/test.csv")
+    global LABELS, LABEL_TO_ID
+    train_df = pd.read_csv(DATA_DIR / "train.csv")
+    val_df = pd.read_csv(DATA_DIR / "validation.csv")
+    test_df = pd.read_csv(DATA_DIR / "test.csv")
+    LABELS = sorted(train_df["label"].astype(str).unique().tolist())
+    LABEL_TO_ID = {lbl: idx for idx, lbl in enumerate(LABELS)}
     for df in (train_df, val_df, test_df):
-        df["clean_text"] = df["text"].astype(str).apply(preprocess_text)
+        if "clean_text" not in df.columns:
+            df["clean_text"] = df["text"].astype(str).apply(preprocess_text)
+        df["label"] = df["label"].astype(str)
         df["label_id"] = df["label"].map(LABEL_TO_ID)
     return train_df, val_df, test_df
 
@@ -106,7 +112,8 @@ def run_feature_and_ml_experiments(train_df, val_df, test_df):
 
 def run_optimizer_comparison(X_tr, y_tr, X_va, y_va, X_te, y_te):
     input_dim = X_tr.shape[1]
-    base_dnn = ScratchDNN([input_dim, 64, 32, 3], activation="relu", init_method="he", seed=42)
+    n_classes = len(LABELS)
+    base_dnn = ScratchDNN([input_dim, 64, 32, n_classes], activation="relu", init_method="he", seed=42)
     init_weights = base_dnn.get_weights_copy()
 
     configs = [
@@ -121,7 +128,7 @@ def run_optimizer_comparison(X_tr, y_tr, X_va, y_va, X_te, y_te):
     opt_results = []
     histories = {}
     for label, opt_name, lr, bs in configs:
-        dnn = ScratchDNN([input_dim, 64, 32, 3], activation="relu", init_method="he", seed=42)
+        dnn = ScratchDNN([input_dim, 64, 32, n_classes], activation="relu", init_method="he", seed=42)
         dnn.set_weights(init_weights)
         opt = build_optimizer(opt_name, lr=lr, momentum=0.9)
 
@@ -173,11 +180,12 @@ def run_optimizer_comparison(X_tr, y_tr, X_va, y_va, X_te, y_te):
 
 def run_activation_and_init_comparison(X_tr, y_tr, X_va, y_va, X_te, y_te):
     input_dim = X_tr.shape[1]
+    n_classes = len(LABELS)
     rows = []
     act_histories = {}
     for act in ["sigmoid", "tanh", "relu", "leaky_relu"]:
         init = "he" if act in ("relu", "leaky_relu") else "xavier"
-        dnn = ScratchDNN([input_dim, 64, 32, 3], activation=act, init_method=init, seed=42)
+        dnn = ScratchDNN([input_dim, 64, 32, n_classes], activation=act, init_method=init, seed=42)
         opt = build_optimizer("adam", lr=0.005)
         hist = dnn.fit(X_tr, y_tr, X_va, y_va, optimizer=opt, epochs=60, batch_size=32)
         m = evaluate_predictions(y_te, dnn.predict(X_te), dnn.predict_proba(X_te))
@@ -219,7 +227,7 @@ def run_hyperparameter_tuning(X_tr, y_tr, X_va, y_va):
         lr = float(rng.choice(space["lr"]))
         bs = int(rng.choice(space["batch_size"]))
         act = str(rng.choice(space["activation"]))
-        dims = [input_dim] + [nh] * nl + [3]
+        dims = [input_dim] + [nh] * nl + [len(LABELS)]
         dnn = ScratchDNN(dims, activation=act, init_method="he" if "relu" in act else "xavier", seed=42 + i)
         opt = build_optimizer("adam", lr=lr)
         hist = dnn.fit(X_tr, y_tr, X_va, y_va, optimizer=opt, epochs=60, batch_size=bs)
@@ -246,7 +254,7 @@ def run_hyperparameter_tuning(X_tr, y_tr, X_va, y_va):
 
 def run_regularization_study(X_tr, y_tr, X_va, y_va, X_te, y_te, best_cfg):
     input_dim = X_tr.shape[1]
-    dims = [input_dim] + [best_cfg["neurons"]] * best_cfg["n_layers"] + [3]
+    dims = [input_dim] + [best_cfg["neurons"]] * best_cfg["n_layers"] + [len(LABELS)]
 
     reg_configs = [
         ("No Regularization", 0.0, 0.0, 0.0, False),
