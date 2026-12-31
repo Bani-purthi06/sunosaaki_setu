@@ -120,7 +120,8 @@ class ScratchDNN:
             b = self.params[f"b{l}"]
             Z = A @ W + b
             act_kind = self.output_activation if l == self.num_layers else self.activation
-            A = self._activate(Z, act_kind)
+            activated = self._activate(Z, act_kind)
+            A = activated
 
             if training and l < self.num_layers and self.dropout_rate > 0.0:
                 keep_prob = 1.0 - self.dropout_rate
@@ -129,6 +130,7 @@ class ScratchDNN:
                 cache[f"D{l}"] = mask
 
             cache[f"Z{l}"] = Z
+            cache[f"A_unmasked{l}"] = activated
             cache[f"A{l}"] = A
         return A, cache
 
@@ -181,7 +183,7 @@ class ScratchDNN:
                 if f"D{l - 1}" in cache:
                     dA_prev = dA_prev * cache[f"D{l - 1}"]
                 Z_prev = cache[f"Z{l - 1}"]
-                A_prev_act = cache[f"A{l - 1}"]
+                A_prev_act = cache[f"A_unmasked{l - 1}"]
                 dZ = dA_prev * self._activate_derivative(Z_prev, A_prev_act, self.activation)
 
         return grads

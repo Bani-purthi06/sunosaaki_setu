@@ -21,9 +21,11 @@ from sklearn.metrics import (
     recall_score,
     roc_auc_score,
 )
-from sklearn.model_selection import GridSearchCV, StratifiedKFold
+from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.model_selection import GridSearchCV, StratifiedGroupKFold, StratifiedKFold
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import Pipeline
 from sklearn.svm import LinearSVC
 from sklearn.tree import DecisionTreeClassifier
 
@@ -94,11 +96,156 @@ def evaluate_predictions(
     if y_proba is not None:
         try:
             metrics["roc_auc_ovr"] = float(roc_auc_score(y_true, y_proba, multi_class="ovr"))
-        except Exception:
+        except ValueError:
             metrics["roc_auc_ovr"] = None
     else:
         metrics["roc_auc_ovr"] = None
     return metrics
+
+
+def _mutual_information_scores(X: Any, y: np.ndarray) -> np.ndarray:
+    return mutual_info_classif(X, y, random_state=42)
+
+
+class AdaptiveSelectKBest(BaseEstimator, TransformerMixin):
+    """Select up to k features while tolerating small cross-validation vocabularies."""
+
+    def __init__(self, score_func: Any, k: int = 200):
+        self.score_func = score_func
+        self.k = k
+
+    def fit(self, X: Any, y: np.ndarray) -> AdaptiveSelectKBest:
+        self.selector_ = SelectKBest(self.score_func, k=min(self.k, X.shape[1])).fit(X, y)
+        return self
+
+    def transform(self, X: Any) -> Any:
+        return self.selector_.transform(X)
+
+
+class AdaptiveTruncatedSVD(BaseEstimator, TransformerMixin):
+    """Cap SVD dimensions to the dimensions available in each training fold."""
+
+    def __init__(self, n_components: int = 100, random_state: int = 42):
+        self.n_components = n_components
+        self.random_state = random_state
+
+    def fit(self, X: Any, y: np.ndarray | None = None) -> AdaptiveTruncatedSVD:
+        components = min(self.n_components, X.shape[0] - 1, X.shape[1] - 1)
+        if components < 1:
+            raise ValueError("TruncatedSVD needs at least two samples and two features.")
+        self.reducer_ = TruncatedSVD(n_components=components, random_state=self.random_state).fit(X)
+        return self
+
+    def transform(self, X: Any) -> np.ndarray:
+        return self.reducer_.transform(X)
+
+
+def build_text_model_pipeline(
+    feature_method: str,
+    reduction_method: str,
+    estimator: Any,
+    max_features: int = 1000,
+    selector_k: int = 200,
+) -> Pipeline:
+    """Build a text pipeline so vectorization and selection are refit inside each CV fold."""
+    if feature_method == "bow":
+        vectorizer = CountVectorizer(max_features=max_features, ngram_range=(1, 2))
+    elif feature_method == "tfidf":
+        vectorizer = TfidfVectorizer(
+            max_features=max_features,
+            ngram_range=(1, 2),
+            sublinear_tf=True,
+        )
+    else:
+        raise ValueError(f"Unknown feature method: {feature_method}")
+
+    if reduction_method == "none":
+        reducer: Any = "passthrough"
+    elif reduction_method == "chi2":
+        reducer = AdaptiveSelectKBest(chi2, k=selector_k)
+    elif reduction_method == "mutual_info":
+        reducer = AdaptiveSelectKBest(_mutual_information_scores, k=selector_k)
+    elif reduction_method == "svd":
+        reducer = AdaptiveTruncatedSVD(n_components=min(selector_k, 100))
+    else:
+        raise ValueError(f"Unknown reduction method: {reduction_method}")
+
+    return Pipeline(
+        [
+            ("vectorizer", vectorizer),
+            ("reduction", reducer),
+            ("classifier", estimator),
+        ]
+    )
+
+
+def train_text_models(
+    train_texts: list[str],
+    y_train: np.ndarray,
+    groups: np.ndarray,
+    test_texts: list[str],
+    y_test: np.ndarray,
+    feature_method: str,
+    reduction_method: str,
+    max_features: int = 1000,
+    selector_k: int = 200,
+) -> list[dict[str, Any]]:
+    """Tune and test traditional models with leakage-safe, scenario-grouped CV."""
+    configs = get_ml_model_configs(allow_negative=(reduction_method == "svd"))
+    cv = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)
+    results: list[dict[str, Any]] = []
+
+    for name, (estimator, param_grid) in configs.items():
+        pipeline = build_text_model_pipeline(
+            feature_method,
+            reduction_method,
+            estimator,
+            max_features=max_features,
+            selector_k=selector_k,
+        )
+        pipeline_grid = {
+            f"classifier__{parameter}": values
+            for parameter, values in param_grid.items()
+        }
+        grid = GridSearchCV(
+            pipeline,
+            pipeline_grid,
+            cv=cv,
+            scoring="f1_macro",
+            n_jobs=-1,
+            error_score="raise",
+        )
+
+        started = time.perf_counter()
+        grid.fit(train_texts, y_train, groups=groups)
+        train_time = time.perf_counter() - started
+
+        model = grid.best_estimator_
+        started = time.perf_counter()
+        predictions = model.predict(test_texts)
+        if hasattr(model, "predict_proba"):
+            scores = model.predict_proba(test_texts)
+        elif hasattr(model, "decision_function"):
+            scores = model.decision_function(test_texts)
+        else:
+            scores = None
+        inference_time = time.perf_counter() - started
+
+        metrics = evaluate_predictions(y_test, predictions, scores)
+        metrics.update(
+            {
+                "features": feature_method,
+                "dim_reduction": reduction_method,
+                "model": name,
+                "best_params": grid.best_params_,
+                "cv_f1_macro": float(grid.best_score_),
+                "train_time_s": float(train_time),
+                "inference_time_s": float(inference_time),
+            }
+        )
+        results.append(metrics)
+
+    return results
 
 
 def get_ml_model_configs(allow_negative: bool = False) -> dict[str, tuple[Any, dict[str, list[Any]]]]:
@@ -139,15 +286,20 @@ def train_and_evaluate_ml(
     X_test: Any,
     y_test: np.ndarray,
     allow_negative: bool = False,
+    groups: np.ndarray | None = None,
 ) -> list[dict[str, Any]]:
     """Run GridSearchCV for all traditional ML models and evaluate on test set."""
-    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+    cv = (
+        StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)
+        if groups is not None
+        else StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+    )
     results: list[dict[str, Any]] = []
 
     for name, (estimator, param_grid) in get_ml_model_configs(allow_negative=allow_negative).items():
         t0 = time.perf_counter()
         grid = GridSearchCV(estimator, param_grid, cv=cv, scoring="f1_macro", n_jobs=-1)
-        grid.fit(X_train, y_train)
+        grid.fit(X_train, y_train, groups=groups)
         train_time = time.perf_counter() - t0
 
         best_model = grid.best_estimator_

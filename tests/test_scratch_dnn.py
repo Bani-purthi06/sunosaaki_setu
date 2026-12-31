@@ -1,4 +1,6 @@
 """Unit tests for NumPy-only ScratchDNN and scratch_optimizers."""
+import copy
+
 import numpy as np
 import pytest
 
@@ -67,6 +69,46 @@ def test_numerical_gradient_check():
 
     rel_err = np.linalg.norm(grads["W1"] - num_grad) / (np.linalg.norm(grads["W1"]) + np.linalg.norm(num_grad) + 1e-8)
     assert rel_err < 1e-5
+
+
+def test_dropout_gradient_uses_pre_dropout_activation():
+    rng = np.random.default_rng(23)
+    X = rng.normal(size=(4, 3))
+    y = np.array([0, 1, 2, 1])
+    dnn = ScratchDNN(
+        [3, 5, 3],
+        activation="tanh",
+        init_method="xavier",
+        dropout_rate=0.4,
+        seed=23,
+    )
+    y_oh = dnn._to_one_hot(y, 3)
+    initial_rng_state = copy.deepcopy(dnn.rng.bit_generator.state)
+    _, cache = dnn.forward(X, training=True)
+    grads = dnn.backward(y_oh, cache)
+
+    eps = 1e-6
+    numeric = np.zeros_like(dnn.params["W1"])
+    for i in range(numeric.shape[0]):
+        for j in range(numeric.shape[1]):
+            original = dnn.params["W1"][i, j]
+            dnn.params["W1"][i, j] = original + eps
+            dnn.rng.bit_generator.state = copy.deepcopy(initial_rng_state)
+            plus, _ = dnn.forward(X, training=True)
+            loss_plus = dnn.compute_loss(y_oh, plus)
+
+            dnn.params["W1"][i, j] = original - eps
+            dnn.rng.bit_generator.state = copy.deepcopy(initial_rng_state)
+            minus, _ = dnn.forward(X, training=True)
+            loss_minus = dnn.compute_loss(y_oh, minus)
+
+            dnn.params["W1"][i, j] = original
+            numeric[i, j] = (loss_plus - loss_minus) / (2 * eps)
+
+    relative_error = np.linalg.norm(grads["W1"] - numeric) / (
+        np.linalg.norm(grads["W1"]) + np.linalg.norm(numeric) + 1e-8
+    )
+    assert relative_error < 1e-5
 
 
 @pytest.mark.parametrize("opt_name", ["batch", "sgd", "minibatch", "momentum", "rmsprop", "adam"])
