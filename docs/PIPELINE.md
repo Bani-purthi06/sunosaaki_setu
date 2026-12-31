@@ -85,6 +85,27 @@ File: `symptoms.csv`, columns `text, label, lang, group`.
 
 All use class-weighted cross-entropy. The best epoch is chosen by validation macro-F1.
 
+## 6A. UCS551 coursework experiments
+
+Run `python run_ucs551_experiments.py` to execute the separate assignment experiment suite
+directly on `symptoms.csv`. It uses the same three urgency labels, cleans text with the shared
+preprocessor, and keeps all four language versions of a scenario in one split. The outer
+train/validation/test split and five-fold model-selection CV are both stratified by scenario
+group. Vectorization and feature selection are fitted inside each CV fold to avoid leakage.
+
+The suite compares BoW and TF-IDF; no reduction, Chi-square, Mutual Information and Truncated
+SVD; KNN, Decision Tree, Random Forest and Naive Bayes (plus Logistic Regression and Linear
+SVM); and the existing NumPy-only scratch DNN. It runs all six scratch optimizers, activation
+and initialization comparisons, validation-based random search, L1/L2/dropout/early-stopping
+studies, independent test metrics and error analysis. It does not apply the production safety
+rules to benchmark predictions.
+
+Generated files are written to `results/ucs551/` and are ignored by Git. The dataset contains
+only 90 scenarios, so test estimates are preliminary; this experiment suite is a coursework
+comparison, not clinical validation. Dataset authorship, annotation process and clinical
+review are not documented yet. See [the UCS551 report](UCS551_SUNO_SAKHI_REPORT.md) for the full
+methodology, artifact list and limitations.
+
 ## 7. Safety rules (`src/triage.py`)
 
 The rules can only make an answer more urgent, never less.
